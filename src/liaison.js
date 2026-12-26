@@ -32,12 +32,12 @@ for(const k in OBEV){NOMI[k]=OBEV[k][0];for(const[a,b]of OBEV[k][5]){const S=SP[
 for(const p of ORDER){const S=SP[p];if(!S.obe)continue;S.fil=S.obe.map(o=>o[1]);const R=S.evo?[].concat(S.evo[1]).filter(q=>!S.fil.includes(q)):[];/* br : plusieurs voies, le joueur choisit dans le menu */if(R.length){S.evo=[S.evo[0],R.length>1?R:R[0]];S.br=1}else delete S.evo}
 /* la tache « Faire evoluer » reste valable pour eux */
 const tachF=taches;taches=function(sp){const T=tachF(sp),s=SP[sp];if(s.obe&&!s.evo&&!s.leg)T.push(['e','Faire évoluer',[1],2]);return T};
-function lier(c,q){const o=(SP[c.sp].obe||[]).find(o=>o[1]===q);if(!o||c.lv<o[2]||bn(o[0])<1)return false;bs(o[0],-1);const h=maxHp(c)-c.hp;floatTop(`${NOMI[o[0]]} : ${SP[c.sp].n} évolue en ${SP[q].n} !`,1);rs(c.sp,'e');c.sp=q;c.hp=c.hp<=0?0:Math.max(1,maxHp(c)-h);c.me=[...new Set([...(c.me||[]),...c.mv])];G.own[q]=G.seen[q]=1;onEvo(q);AU.s('evo');save();return true}
+const lier=(c,q)=>(SP[c.sp].obe||[]).some(o=>o[1]===q)&&evoluer(c,q);
 const besO=o=>`${NOMI[o[0]]}${o[2]>1?`, niveau ${o[2]}`:''}`;
 const menuF=drawMenu;drawMenu=function(){menuF();const b=document.querySelector('#menu');
  if(tab==='atelier'){const L=Object.keys(OBEV).filter(k=>bn(k)>0),h=b.querySelector('h3');if(h&&L.length)h.nextElementSibling.insertAdjacentHTML('afterend',`<h3 style="margin-top:22px">Objets d'évolution</h3><div class="row">${L.map(k=>`<span class="mat">${NOMI[k]} <b>${bn(k)}</b></span>`).join('')}</div><p>À utiliser dans l'onglet Équipe, sur la fiche du Pokémon.</p>`);return}
  if(tab!=='equipe')return;const c=[...G.team,...G.box].find(c=>c.id===selC),row=b.querySelector('.fiche .row');if(!c||!row||!SP[c.sp].obe)return;const L=SP[c.sp].obe,non=[];
- for(const o of L){if(c.lv>=o[2]&&bn(o[0])){const x=document.createElement('button');x.textContent=`${NOMI[o[0]]} (${bn(o[0])}) : évoluer en ${SP[o[1]].n}`;x.onclick=()=>{lier(c,o[1]);hud();drawMenu()};row.append(x)}else non.push(besO(o))}
+ for(const o of L)if(c.lv<o[2]||!bn(o[0]))non.push(besO(o));
  if(non.length)row.insertAdjacentHTML('afterend',`<p class="obev">${non.length<L.length?'Évolue aussi avec':'Évolue avec'} : ${non.join(' ; ')}.</p>`)};
 const ficF=fiche;fiche=function(s){const r=ficF(s),o=SP[s].obe;return o&&(G.seen[s]||G.own[s])?r.replace('</small>',`. Évolue avec : ${o.map(besO).join(' ; ')}</small>`):r};
 /* boutique : un rayon de plus. Le nom d'un Pokemon de l'equipe qui peut s'en servir est indique */

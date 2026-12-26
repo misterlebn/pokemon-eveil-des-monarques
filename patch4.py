@@ -67,5 +67,5 @@ open(g,'w',encoding='utf8').write(q)
 # V00.20 : un Pokemon qui a plusieurs voies d'evolution n'evolue pas tout seul
 g2=g.replace('game.js','battle.js');q=open(g2,encoding='utf8').read()
 a="if(ev&&c.lv>=ev[0])BT.evo.push(c)";assert q.count(a)==1
-q=q.replace(a,"if(ev&&c.lv>=ev[0]){if(SP[c.sp].br)toast(`${SP[c.sp].n} peut évoluer : choisis sa forme dans le menu Équipe.`);else BT.evo.push(c)}")
+q=q.replace(a,"annE(c);void ev")  # V00.21 : jamais d'evolution automatique
 open(g2,'w',encoding='utf8').write(q)
