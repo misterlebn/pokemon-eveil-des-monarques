@@ -69,3 +69,9 @@ g2=g.replace('game.js','battle.js');q=open(g2,encoding='utf8').read()
 a="if(ev&&c.lv>=ev[0])BT.evo.push(c)";assert q.count(a)==1
 q=q.replace(a,"annE(c);void ev")  # V00.21 : jamais d'evolution automatique
 open(g2,'w',encoding='utf8').write(q)
+
+# V00.22 : plusieurs parties, donc une cle de sauvegarde qui change ; objets au sol
+g3=g.replace('game.js','game.js');q=open(g3,encoding='utf8').read()
+a="const SK='monarques1',ANC=";assert q.count(a)==1
+q=q.replace(a,"let SK='monarques1';const ANC=")
+open(g3,'w',encoding='utf8').write(q)
