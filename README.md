@@ -2,11 +2,13 @@
 
 Aventure en 2,5D sur navigateur (WebGL 2) : 6 régions en 3D, personnages en pixels, 493 Pokémon, captures en exploration, cinq Monarques aux combats tous différents, 10 grandes quêtes à étapes, 50 missions, un personnage à ton nom (femme ou homme), un rival, 16 intérieurs à visiter, 12 badges à gagner dans les villages, une Guilde et son Maître, une aventure en 6 chapitres contre la Team Rocket, une maison et un jardin à décorer, un champ, la pêche, des courses et des trésors cachés. Après l'histoire : revanches des Champions, souvenirs des Monarques et Tour de combat.
 
-Version V00.22. Jouer : https://misterlebn.github.io/pokemon-eveil-des-monarques/ ou ouvrir `index.html` dans un navigateur récent, en gardant les dossiers `combat/` et `film/` à côté. Aucune installation.
+Version V00.23. Jouer : https://misterlebn.github.io/pokemon-eveil-des-monarques/ ou ouvrir `index.html` dans un navigateur récent, en gardant les dossiers `combat/` et `film/` à côté. Aucune installation.
 
 - **Bouger** : ZQSD ou flèches, Maj (courir), Espace (agir ou sauter), X (rouler), C (s'accroupir), V (monture).
 - **Capturer** : la souris vise, clic ou F lance la Ball. R change de Ball, B lance une baie, T change de baie. Au doigt, toucher le Pokémon.
 - **Combattre** : talents, objets tenus, météo, statuts et attaques signature. Les 4 attaques et l'objet se choisissent dans le menu, Équipe.
+- **Timing** : appuyer quand le cercle se ferme donne un petit bonus (coup critique, attaque mieux encaissée, capture critique). Rater ne coûte rien. Se coupe dans les options.
+- **Au téléphone** : pouce sur la moitié gauche pour marcher, un grand bouton qui s'adapte, un bouton + pour le reste.
 - **Champions** : un par village. Battre ses deux élèves, puis lui. Les badges sont dans le menu, Guilde.
 - **Capacités** : chaque Monarque apaisé en donne une (Éclate-Roc, Surf, Escalade, Vol). Vol : un Pokémon Vol. Escalade : une silhouette humaine. Surf : un Pokémon Eau qui ne vole pas.
 - **Maison** : à acheter au sud de Clairval (15 000 ₽). Jardin, enclos et garde-robe dans le menu, Maison.

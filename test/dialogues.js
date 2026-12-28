@@ -8,6 +8,6 @@ for(const[nom,st,f]of etapes)for(const r of['clairval','marais','cote','volcan',
   const parle=async(n,ou)=>{CUR={n:n.n||n.k,k:n.k,ou,x:Math.round(n.x),z:Math.round(n.z),t:[]};G.mode='world';G.lock=0;let fini=0,er='';Promise.resolve().then(()=>talk(n)).then(()=>fini=1,e=>{fini=1;er=e.message});await run(()=>fini,60);CUR.er=er||(fini?'':'PAS FINI');G.mode='world';G.camO=null;L.push(CUR);CUR=null;if(WORLD.id!==r)er='region'};
   for(const n of [...G.npc])await parle(n,'dehors');
   return L},[st,f,r]);
- for(const c of o){const v=c.t.filter(x=>x&&x.trim()&&!/undefined|null|NaN|\[object/.test(x));const ko=!v.length||v.length!==c.t.length||c.er;if(ko)console.log('KO',nom,r,JSON.stringify(c).slice(0,300))}
+ for(const c of o){const v=c.t.filter(x=>x&&x.trim()&&!/undefined|null|NaN|\[object/.test(x));const ko=!v.length||v.length!==c.t.length||c.er;if(ko)console.log('KO',nom,r,JSON.stringify(c).slice(0,1500))}
  console.log(nom,r,o.length,'personnages, muets',o.filter(c=>!c.t.length).length,' textes identiques',(()=>{const m={};for(const c of o){const k=c.t.join('|');(m[k]=m[k]||[]).push(c.n)}return Object.entries(m).filter(([k,a])=>k&&a.length>1).map(([k,a])=>a.join('+')+' : '+k.slice(0,70)).slice(0,6)})());}
 console.log(T.errs.slice(0,5));await T.b.close()})()

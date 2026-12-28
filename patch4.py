@@ -75,3 +75,24 @@ g3=g.replace('game.js','game.js');q=open(g3,encoding='utf8').read()
 a="const SK='monarques1',ANC=";assert q.count(a)==1
 q=q.replace(a,"let SK='monarques1';const ANC=")
 open(g3,'w',encoding='utf8').write(q)
+
+# V00.23 : dialogues reecrits, partie contenue dans game.js
+import json
+q=open(g3,encoding='utf8').read()
+for a,b in json.load(open('/home/claude/bvl/textes_game.json',encoding='utf8')):
+    assert q.count(a)>=1,a;q=q.replace(a,b)
+open(g3,'w',encoding='utf8').write(q)
+
+for a,b in [("['auto','Timing automatique en combat']","['auto','Sans timing en combat ni à la pêche']")]:
+    q=open(g3,encoding='utf8').read();assert q.count(a)==1,a;open(g3,'w',encoding='utf8').write(q.replace(a,b))
+gb=g3.replace('game.js','battle.js');q=open(gb,encoding='utf8').read();a="await say('Appuie quand la lumière passe dans l\\'arc doré !',.3);const ok"
+assert q.count(a)==1,a;open(gb,'w',encoding='utf8').write(q.replace(a,"const ok"))
+gm=g3.replace('game.js','main.js');q=open(gm,encoding='utf8').read();a="'Marche avec le rond à gauche. Bouton Agir pour parler.'"
+assert q.count(a)==1,a;open(gm,'w',encoding='utf8').write(q.replace(a,"'Glisse ton pouce à gauche pour marcher. Le bouton de droite sert à parler.'"))
+q=open(gb,encoding='utf8').read();a="await say(`Ajouté au Pokédex : ${SP[n.sp].d}`,2.8)"
+assert q.count(a)==1,a;open(gb,'w',encoding='utf8').write(q.replace(a,"await say(SP[n.sp].d?`Ajouté au Pokédex : ${SP[n.sp].d}`:`Les données de ${SP[n.sp].n} ont été ajoutées au Pokédex !`,SP[n.sp].d?2.8:1.6)"))
+
+q=open(gb,encoding='utf8').read()
+for a,b in [("AU.s('grelot');const S=pos(A,.7)(),T=pos(E,.8)();","AU.s('grelot');const S=pos(A,.7)(),T=pos(E,.8)(),tq=lanceT(E);"),("l:Math.sin(u*18)*.5})});AU.s('ok');R.flashC=[1,.9,.9]","l:Math.sin(u*18)*.5})});await tq;AU.s('ok');R.flashC=[1,.9,.9]")]:
+    assert q.count(a)==1,a;q=q.replace(a,b)
+open(gb,'w',encoding='utf8').write(q)

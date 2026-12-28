@@ -9,9 +9,10 @@ function poseAlea(g){if(ALE_)return;const r=mulberry(g>>>0),L=ORDER.filter(s=>!S
  for(const b in HAB)for(const c of['j','u'])for(const q of HAB[b][c])q[0]=ALE(q[0]);
  for(const k in ZH)delete ZH[k];for(const b in HAB)for(const c of['j','u'])for(const[q,w]of HAB[b][c])if(w>.3||c==='u')(ZH[q]=ZH[q]||{})[b]=(ZH[q][b]||0)|(c==='j'?1:2);
  for(const q of ORDER){const s=SP[q],z=ZH[q];if(!s.leg)s.h=z?Object.keys(z).map(b=>BN[b]+(z[b]===2?' (la nuit)':z[b]===1?' (le jour)':'')).join(', '):'Par évolution'}
+ TXT.orelie1=['Alors ? Lequel sera ton partenaire ? Ces trois-là, même moi, je ne m\'attendais pas à les voir ici ! Parle-leur, tu verras bien.'];
  /* trois Pokemon de depart : premieres formes qui evoluent, trois types differents */
  const evd=new Set();for(const s of ORDER){const S=SP[s];for(const q of[].concat(S.evo?S.evo[1]:[],S.fil||[]))evd.add(q)}
- const D=melA(ORDER.filter(s=>{const S=SP[s],f=forceA(s);return!S.leg&&S.evo&&!evd.has(s)&&f>=270&&f<=340&&S.m.some(m=>m[0]<=5&&MV[m[1]]&&MV[m[1]].p)}),r),T=new Set();let n=0;for(const s of D){if(n>2)break;if(T.has(SP[s].t))continue;T.add(SP[s].t);SP[s].d=SP[s].d||'Personne ne sait comment il est arrivé à Clairval. Lui non plus, apparemment.';STARTERS[n++][0]=s}}
+ const D=melA(ORDER.filter(s=>{const S=SP[s],f=forceA(s);return!S.leg&&S.evo&&!evd.has(s)&&f>=270&&f<=340&&S.m.some(m=>m[0]<=5&&MV[m[1]]&&MV[m[1]].p)}),r),T=new Set();let n=0;for(const s of D){if(n>2)break;if(T.has(SP[s].t))continue;T.add(SP[s].t);SP[s].d=SP[s].d||'Un Pokémon qu\'on ne voit presque jamais à Clairval. Il te regarde avec de grands yeux !';STARTERS[n++][0]=s}}
 const loadA=load;load=function(o){loadA(o);if(G.L.alea)poseAlea(G.L.alea)};
 /* les dresseurs : meme niveau, force voisine. Un Champion garde son type. Le Pokemon de depart du rival reste le sien : il en parle */
 function advA(c,i,o,P){const S=SP[c.sp],n=(o.tr.n||'').replace(/^.*? : /,'');if(!S||S.leg||!ORDER.includes(c.sp)||c.sp==='p19'&&c.lv===3||/^rival/.test(o.tr.k||'')&&[0,1,2].some(k=>ctr(k)===c.sp))return c;
