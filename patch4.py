@@ -96,3 +96,5 @@ q=open(gb,encoding='utf8').read()
 for a,b in [("AU.s('grelot');const S=pos(A,.7)(),T=pos(E,.8)();","AU.s('grelot');const S=pos(A,.7)(),T=pos(E,.8)(),tq=lanceT(E);"),("l:Math.sin(u*18)*.5})});AU.s('ok');R.flashC=[1,.9,.9]","l:Math.sin(u*18)*.5})});await tq;AU.s('ok');R.flashC=[1,.9,.9]")]:
     assert q.count(a)==1,a;q=q.replace(a,b)
 open(gb,'w',encoding='utf8').write(q)
+
+q=open(g3,encoding='utf8').read();a="'Nº '+s.slice(1)";assert q.count(a)==1,a;open(g3,'w',encoding='utf8').write(q.replace(a,"noS(s)"))

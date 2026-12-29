@@ -2,7 +2,7 @@
 const PF={f:{k:'h_f',r:'h_m',rn:'Louka'},m:{k:'h_m',r:'h_f',rn:'Séléné'}};
 const ge=()=>G.L&&G.L.ge==='m'?'m':'f',NOMJ=()=>G.L&&G.L.nom||'Alex',RN=()=>PF[ge()].rn;
 /* « Red » et « Régis » sont des reperes dans les textes. {a|b} s'accorde avec le joueur, [a|b] avec le rival : masculin, puis feminin */
-const tx=s=>typeof s!=='string'?s:s.replace(/\{([^{}|]*)\|([^{}|]*)\}/g,(_,a,b)=>ge()==='f'?b:a).replace(/\[([^\[\]|]*)\|([^\[\]|]*)\]/g,(_,a,b)=>ge()==='f'?a:b).replace(/\bRed\b/g,()=>NOMJ()).replace(/\bRégis\b/g,()=>RN());
+const tx=s=>typeof s!=='string'?s:s.replace(/\{([^{}|]*)\|([^{}|]*)\}/g,(_,a,b)=>ge()==='f'?b:a).replace(/\[([^\[\]|]*)\|([^\[\]|]*)\]/g,(_,a,b)=>ge()==='f'?a:b).replace(/\bRed\b/g,()=>NOMJ()).replace(/\bRED\b/g,()=>NOMJ().toUpperCase()).replace(/\bRégis\b/g,()=>RN());
 {const s0=DLG.say;DLG.say=function(w,n,L){return s0.call(this,w,tx(n),L.map(tx))}}
 const choose0=choose;choose=function(t,o){return choose0(tx(t),o.map(tx))};
 const toast0=toast;toast=function(t,s){return toast0(tx(t),s)};
