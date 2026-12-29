@@ -18,7 +18,7 @@ const st=await ev(()=>STARTERS.map(s=>SP[s[0]].n+' '+SP[s[0]].t));await base();a
 ok('trois departs aleatoires de types differents',new Set(st.map(s=>s.split(' ').pop())).size===3&&!st.includes('Salamèche feu'),st);
 ok('la partie 1 est intacte',await ev(()=>JSON.parse(localStorage.monarques1).L.nom==='Un'&&JSON.parse(localStorage.monarques1_p2).L.nom==='Deux'&&JSON.parse(localStorage.monarques1_p2).L.alea>0));
 /* --- le hasard ne bloque rien --- */
-const H=await ev(()=>{const o={},W=new Set();for(const b in HAB)for(const c of['j','u'])for(const q of HAB[b][c])W.add(q[0]);o.sauv=W.size;o.tous=ORDER.filter(s=>!SP[s].leg&&s!==fo_('rafO')&&s!==fo_('jolO')).every(s=>W.has(s));o.leg=[...W].some(s=>SP[s].leg);
+const H=await ev(()=>{const o={},W=new Set();for(const b in HAB)for(const c of['j','u'])for(const q of HAB[b][c])W.add(q[0]);o.sauv=W.size;o.tous=ORDER.filter(s=>!SP[s].leg).every(s=>W.has(s));o.leg=[...W].some(s=>SP[s].leg);
  const I=Object.values(ALE_);o.bij=new Set(I).size===I.length;o.bouge=Object.entries(ALE_).filter(([a,b])=>a!==b).length;
  o.catch=[];for(const r in STORY)for(const s of STORY[r].steps)if(s.t==='catch')for(const q of s.sp)o.catch.push([q,Object.keys(ZH[q]||{}).some(z=>HAB[z].r===r)]);
  o.mis=MIS.filter(m=>(m.g.c||m.g.b)&&ALE_[m.g.c||m.g.b]).length;o.ecart=Math.max(...Object.entries(ALE_).map(([a,b])=>Math.abs(forceA(a)-forceA(b))));
@@ -26,7 +26,7 @@ const H=await ev(()=>{const o={},W=new Set();for(const b in HAB)for(const c of['
  o.champ=Object.values(VC).map(V=>{const b=BDG.find(b=>V.n.startsWith(b[1])),L=mt(V.k,V.n,V.T);return[V.n.split(',')[0],b[2],L.every(c=>SP[c.sp].t===b[2]||SP[c.sp].t2===b[2]),L.every((c,i)=>c.lv===V.T[i][1]),L.map(c=>SP[c.sp].n).join(' ')]});
  const A=JSON.stringify(mt('x','Élève Nino',[['p168',28],['p48',29]]).map(c=>c.sp)),B=JSON.stringify(mt('x','Élève Nino',[['p168',28],['p48',29]]).map(c=>c.sp));o.stable=A===B;
  o.leg2=mt('giovanni','Giovanni',[['p150',70]])[0].sp;o.pois=POISSONS().every(s=>SP[s]);return o});
-ok('519 especes et formes toutes sauvages, sans legendaire',H.sauv===519&&H.tous&&!H.leg,H.sauv);ok('permutation exacte',H.bij,H.bouge);ok('especes de l\'histoire a leur place',H.catch.length>=4&&H.catch.every(c=>c[1]),H.catch);ok('especes des missions fixes',H.mis===0);ok('force voisine',H.ecart<160,H.ecart);
+ok('524 especes et formes toutes sauvages, sans legendaire',H.sauv===524&&H.tous&&!H.leg,H.sauv);ok('permutation exacte',H.bij,H.bouge);ok('especes de l\'histoire a leur place',H.catch.length>=4&&H.catch.every(c=>c[1]),H.catch);ok('especes des missions fixes',H.mis===0);ok('force voisine',H.ecart<160,H.ecart);
 for(const c of H.champ)ok('champion '+c[0]+' ('+c[1]+')',c[2]&&c[3],c[4]);ok('equipe stable d\'un essai a l\'autre',H.stable);ok('legendaire d\'un dresseur conserve',H.leg2==='p150');ok('peche',H.pois);
 const av=await ev(()=>JSON.stringify(HAB.prairie));await p.reload();await re();await click('#bc');ok('meme tirage apres rechargement',await ev(()=>JSON.stringify(HAB.prairie))===av);ok('reprise de la bonne partie',await ev(()=>G.L.nom)==='Deux');
 /* --- revenir a la partie 1 : monde normal --- */

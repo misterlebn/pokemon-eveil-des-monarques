@@ -9,5 +9,8 @@ await p.evaluate(()=>{window.RR=render;window.RL=function(dt){resize();const c=R
 window.fl=async n=>{for(let i=0;i<(n||12);i++)await 0};
 window.sim=async(s,dt=1/30)=>{window.render=RL;render=RL;for(let t=0;t<s;t+=dt){tick(dt);await fl()}render=RR};
 window.until=async(f,max=60,dt=1/30)=>{render=RL;let t=0;while(t<max&&!f()){tick(dt);await fl();t+=dt}render=RR;return t<max?+t.toFixed(2):-1}});
+/* tout texte affiche est relu : le repere Red, Regis ou un accord non resolu est une fuite */
+await p.evaluate(()=>{window.FUITE=new Set();const RT=/\bRed\b|\bRED\b|\bRégis\b|\bRÉGIS\b|undefined|\bNaN\b|[{\[][^{}\[\]|]*\|[^{}\[\]|]*[}\]]/,v=n=>{if(n.nodeType===3){if(RT.test(n.data)&&!/^(SCRIPT|STYLE)$/.test(n.parentNode&&n.parentNode.nodeName))FUITE.add(n.data.slice(0,160))}else n.childNodes.forEach(v)};new MutationObserver(L=>{for(const m of L){if(m.type==='characterData')v(m.target);m.addedNodes.forEach(v)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})});
+const fin0=b.close.bind(b);b.close=async()=>{try{const F=await p.evaluate(()=>[...FUITE]);console.log(F.length?'FUITE '+JSON.stringify(F.slice(0,12)):'textes : aucun nom oublie')}catch(e){}return fin0()};
 const shot=async(n)=>{await p.evaluate(()=>{render=RR;tick(1/60);tick(1/60)});await p.screenshot({path:'/tmp/'+n+'.jpg',type:'jpeg',quality:88,timeout:120000})};
 return{b,p,shot,errs,ev:(f,a)=>p.evaluate(f,a)}};
