@@ -50,9 +50,7 @@ const percM=AU.perc;AU.perc=function(p,t,k,b,bt){const K=(f,v,to,d)=>this.note(f
  else if(p==='tic'){if(k%2===0)N(2600,.022,.025);if(k===6)N(3600,.018,.03)}
  else if(p==='grelot'){if(k%2===0)N(8600,k%4?.008:.014,.06)}
  else if(p==='marche'){if(k===0||k===4)K(92,.13,46);if(k===2||k===6||k===7)N(1900,.030,.07)}
- else percM.call(this,p,t,k,b,bt);
- /* en selle, les sabots s'ajoutent a la musique de la region */
- if(G.mode==='world'&&G.mt&&!G.vol&&!G.ms&&G.p.mv>.3&&this.reg&&(k%4===0||k%4===1))N(620,.035,.05)};
+ else percM.call(this,p,t,k,b,bt)};
 /* ---- quel air, ici et maintenant ? ---- */
 const AIRI={guilde:'guilde',labo:'labo',ecole:'labo',pension:'pension',sanctuaire:'autel'},TRF={clairval:0,marais:-2,cote:2,volcan:-3,gel:4,temple:-5},EPZ={suivre:'filature',escorte:'filature',suite:'filature',poursuite:'course',temps:'course'};
 const LZ={n:null,c:null,t:0},pres=(z,m)=>z&&Math.hypot(z[0]-G.p.x,z[1]-G.p.z)<(z[2]||6)+m;

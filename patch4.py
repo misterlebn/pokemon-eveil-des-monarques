@@ -110,3 +110,6 @@ q=open(g3,encoding='utf8').read()
 for a,b in [("['voix','Voix du début du jeu'],...(NOEL","['voix','Voix du début du jeu'],['fx','Beaux effets : ombres de contact, reflets, rayons'],['flou','Flou de mouvement quand on va vite'],...(NOEL"),("G.opt[o[0]]=e.target.checked;AU.on=G.opt.son;AU.set()","G.opt[o[0]]=e.target.checked;AU.on=G.opt.son;AU.set();metsFx(1)"),("opt:{anime:true,","opt:{fx:true,flou:!matchMedia('(prefers-reduced-motion:reduce)').matches,anime:true,")]:
     assert q.count(a)==1,a;q=q.replace(a,b)
 open(g3,'w',encoding='utf8').write(q)
+
+# V00.29 : bruits, empreintes et poussiere dans src/pas.js
+q=open(g3,encoding='utf8').read();i=q.index("if(Math.floor(p.an/4)!==Math.floor(pa/4)&&!G.sneak){");e="c:[.42,.34,.25],k:5,a:.32,l:.7})}";j=q.index(e,i)+len(e);open(g3,'w',encoding='utf8').write(q[:i]+'pasHero(m)'+q[j:])
