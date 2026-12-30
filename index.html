@@ -5570,7 +5570,7 @@ function metsQ(v){G.opt.qm=v<3?1:0;if(v<3)G.opt.q=v;quality()}
 quality=function(){if(/shot/.test(location.hash))return;if(G.opt.qm)niveau([1,4,7][G.opt.q]);else if(FLU.n<0||FLU.main)niveau(nivDepart());FLU.main=G.opt.qm};
 G.autoQ=0;
 function mesureFlu(rd){if(rd>.25||document.visibilityState!=='visible'){/* moins de 4 images par seconde, plusieurs fois de suite : la machine est debordee, ou la page est cachee */
-  const g=FLU.gn?FLU.g/FLU.gn:0;if(rd>.25&&++FLU.lent>3){if(!G.opt.qm&&FLU.n>0&&document.visibilityState==='visible'&&(g?g>25:document.hasFocus()))niveau(FLU.n-1);FLU.lent=0}FLU.I=FLU.N=0;return}FLU.lent=0;
+  const g=FLU.gn?FLU.g/FLU.gn:0;if(rd>.25&&++FLU.lent>3){if(!G.opt.qm&&FLU.n>0&&document.hasFocus()&&(!g||g>25))niveau(FLU.n-1);FLU.lent=0}FLU.I=FLU.N=0;return}FLU.lent=0;
  FLU.I+=rd;FLU.N++;if(FLU.I<.5)return;const i=FLU.I/FLU.N*1000,g=FLU.gn?FLU.g/FLU.gn:0,n=FLU.n,t=performance.now()/1000;FLU.I=FLU.N=FLU.g=FLU.gn=0;FLU.der=[i,g];
  if(G.opt.qm||n<0)return;const V=FLU.ver&&FLU.ver.t>t&&n<=FLU.ver.n&&i<FLU.ver.i*1.3;
  if(i>(n>3?19.5:27)&&(!g||g>13)&&!V){FLU.bon=0;if(++FLU.mal>1){FLU.mal=0;const E=FLU.es;
