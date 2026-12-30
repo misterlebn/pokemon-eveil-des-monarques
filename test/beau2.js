@@ -1,0 +1,10 @@
+// rendu : course, combat, ciel, interieur. node test/beau2.js prefixe
+(async()=>{const pre=process.argv[2]||'b';const T=await require('./h.js')({vp:{width:1280,height:720}});const{ev,p}=T;await p.evaluate('('+require('./bot.js').toString().replace('module.exports=','')+')()');await T.shot(pre+'2_titre');
+await ev(async()=>{localStorage.clear();document.querySelector('#bn').click();await sim(5);G.opt.auto=true;G.L.nom='Nolan';Object.assign(G.f,{intro:1,starter:'p4',trio:1,o2:1,foret:1,lac:1,ruines:1,col:1,cerf:1});WORLD.fogWall=false;G.L.ch=1;G.L.rp=9000;RIV.forEach((x,i)=>GU().rl[i]=1);G.team=[mkC('p570',40),mkC('p25',20)];G.opt.neige=false;G.grace=9999;G.L.mounts={cerf:1};document.querySelector('#hud').style.visibility='hidden'});
+/* course puis monture : le decor file, le personnage reste net */
+await ev(async()=>{poser(76,96);G.tod=R.tod=.4;await sim(1);render=RR;for(let i=0;i<24;i++){G.keys.u=1;G.keys.sh=1;G.wild.length=0;const x=G.p.x,z=G.p.z;tick(1/60);G.p.z=z-.13;R.cam.tz-=.13;await fl(2)}window.VK=typeof vitC==='number'?vitC:0});console.log('vitesse',await ev(()=>[VK,G.p.x,G.p.z]));await p.screenshot({path:`/tmp/${pre}2_course.jpg`,type:'jpeg',quality:88});await ev(()=>{G.keys.u=G.keys.sh=0});
+/* ciel et contre-jour */
+for(const[n,t,x,z,yaw,pitch,d]of[['ciel',.40,76,97,Math.PI*.9,.06,13],['soir',.72,76,97,Math.PI*1.12,.05,13],['bois',.33,37,62,Math.PI*.95,.16,13]]){await ev(([t,x,z,yaw,pitch,d])=>{G.tod=R.tod=t;poser(x,z);const c0=camWorld;window.C0=window.C0||c0;camWorld=()=>Object.assign(R.cam,{tx:x,tz:z,ty:WORLD.h(x,z)+1.6,yaw,pitch,dist:d,fov:.7});render=RR;tick(1/60)},[t,x,z,yaw,pitch,d]);await T.shot(pre+'2_'+n);await ev(()=>{camWorld=C0})}
+/* combat, interieur */
+await ev(async()=>{G.tod=R.tod=.4;poser(76,96);window.Q=battle({foes:[mkC('p571',38)],wild:1,x:G.p.x,z:G.p.z-3});await run(()=>BT.menu&&!document.querySelector('#bmenu').hidden,60)}).catch(()=>0);await ev(()=>{document.querySelector('#hud').style.visibility=''});await T.shot(pre+'2_combat');
+console.log('erreurs',T.errs.length,T.errs.slice(0,2));await T.b.close()})().catch(e=>{console.log('ERREUR',e.message.slice(0,900));process.exit(1)});

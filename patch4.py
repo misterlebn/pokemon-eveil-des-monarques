@@ -105,3 +105,8 @@ for a,b in [("[['p1',79.4,118.4],['p4',80.6,120.4],['p7',79.6,122.4]]","[['p252'
 open(g3,'w',encoding='utf8').write(q)
 
 gm=g3.replace('game.js','main.js');q=open(gm,encoding='utf8').read();a="TI[2]=P(2.6,-1.3);TI[3]=P(1.5,2.8)";assert q.count(a)==1,a;open(gm,'w',encoding='utf8').write(q.replace(a,"TI[2]=P(3.12,3.05);TI[3]=P(1.62,2.75)"))
+
+q=open(g3,encoding='utf8').read()
+for a,b in [("['voix','Voix du début du jeu'],...(NOEL","['voix','Voix du début du jeu'],['fx','Beaux effets : ombres de contact, reflets, rayons'],['flou','Flou de mouvement quand on va vite'],...(NOEL"),("G.opt[o[0]]=e.target.checked;AU.on=G.opt.son;AU.set()","G.opt[o[0]]=e.target.checked;AU.on=G.opt.son;AU.set();metsFx(1)"),("opt:{anime:true,","opt:{fx:true,flou:!matchMedia('(prefers-reduced-motion:reduce)').matches,anime:true,")]:
+    assert q.count(a)==1,a;q=q.replace(a,b)
+open(g3,'w',encoding='utf8').write(q)

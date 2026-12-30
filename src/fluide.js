@@ -1,8 +1,9 @@
 /* ================= fluidite : la finesse de l'image suit la carte graphique ================= */
-const NIV=[{px:.42,aa:1,om:1024,gd:.35,fl:9},{px:.75,aa:1,om:1024,gd:.5,fl:12},{px:1.05,aa:1,om:1024,gd:.7,fl:14},{px:1.45,aa:1,om:1536,gd:.85,fl:16},{px:2,aa:1,om:1536,gd:1,fl:18},{px:2.8,aa:1,om:2048,gd:1,fl:22},{px:3.8,aa:2,om:2048,gd:1,fl:26},{px:9,aa:4,om:2048,gd:1,fl:26}];
+/* fx : 0 rien, 1 occlusion, reflets et rayons, 2 en plus fin avec la penombre douce */
+const NIV=[{px:.42,aa:1,om:1024,gd:.35,fl:9,fx:0},{px:.75,aa:1,om:1024,gd:.5,fl:12,fx:0},{px:1.05,aa:1,om:1024,gd:.7,fl:14,fx:1},{px:1.36,aa:1,om:1536,gd:.85,fl:16,fx:1},{px:2,aa:1,om:1536,gd:1,fl:18,fx:2},{px:2.8,aa:1,om:2048,gd:1,fl:22,fx:2},{px:3.8,aa:2,om:2048,gd:1,fl:26,fx:2},{px:9,aa:4,om:2048,gd:1,fl:26,fx:2}];
 const FLU={n:-1,I:0,N:0,g:0,gn:0,mal:0,bon:0,plaf:[],q:[],k:0,lent:0,ext:null,men:0};
-function niveau(n){n=cl(n,0,NIV.length-1);const L=NIV[n];FLU.n=n;FLU.mal=FLU.bon=0;R.scale=1;R.px=L.px;R.msaa=L.aa;R.refl=true;R.refl2=n<5;R.gd=L.gd;R.dofN=L.fl;if(SH.n!==L.om){R.shadow=L.om;mkShadow()}resize(true)}
-const coutN=L=>Math.min(L.px,innerWidth*innerHeight*Math.min(devicePixelRatio||1,1.5)**2/1e6)*(L.aa>2?1.7:L.aa>1?1.4:1)*(L.om>1500?1.05:1);
+function niveau(n){n=cl(n,0,NIV.length-1);const L=NIV[n];FLU.n=n;FLU.mal=FLU.bon=0;R.scale=1;R.px=L.px;R.msaa=L.aa;R.refl=true;R.refl2=n<5;R.gd=L.gd;R.dofN=L.fl;metsFx();if(SH.n!==L.om){R.shadow=L.om;mkShadow()}resize(true)}
+const coutN=L=>Math.min(L.px,innerWidth*innerHeight*Math.min(devicePixelRatio||1,1.5)**2/1e6)*(L.aa>2?1.7:L.aa>1?1.4:1)*(L.om>1500?1.05:1)*(G.opt.fx===false?1:1+.17*L.fx);
 function nivDepart(){try{const v=localStorage.getItem('monarques1_niv');if(v!==null&&v>=0&&v<NIV.length)return+v}catch(e){}const x=gl.getExtension('WEBGL_debug_renderer_info'),c=x?String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)):'';return/RTX|Radeon (RX|Pro)|Apple M|Arc/i.test(c)?5:/Mali|Adreno|PowerVR|SwiftShader|Basic Render/i.test(c)?1:3}
 /* 3 : automatique ; 0, 1, 2 : choix du joueur */
 function choixQ(){return G.opt.qm?G.opt.q:3}
