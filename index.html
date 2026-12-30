@@ -55,7 +55,7 @@ small{font-size:14px;opacity:.85}
 
 .l2 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.cat b{overflow-wrap:anywhere}
 </style>
-<section id="title"><div id="tcol"><h1><span class="pk">Pokémon</span><span class="or">L'Éveil <br><span class="nb">des Monarques</span></span></h1><p id="tag">Le ciel s'est fendu, et les gardiens des cinq régions ne reconnaissent plus personne. À toi de les apaiser.</p><div id="tbtn"><div id="load"><b></b></div><small id="lt">Les Pokémon se réveillent</small></div><div id="tpan" hidden></div><p id="err" hidden></p></div><footer>Jeu de fan non officiel, V00.27</footer></section><div id="noir"></div><div id="cine" hidden><div id="gen" hidden></div><div id="logo"><span class="pk">Pokémon</span><span class="or">L'Éveil <br><span class="nb">des Monarques</span></span></div><p id="cap" role="status"></p><button id="skip">Passer</button></div>
+<section id="title"><div id="tcol"><h1><span class="pk">Pokémon</span><span class="or">L'Éveil <br><span class="nb">des Monarques</span></span></h1><p id="tag">Le ciel s'est fendu, et les gardiens des cinq régions ne reconnaissent plus personne. À toi de les apaiser.</p><div id="tbtn"><div id="load"><b></b></div><small id="lt">Les Pokémon se réveillent</small></div><div id="tpan" hidden></div><p id="err" hidden></p></div><footer>Jeu de fan non officiel, V00.27.01</footer></section><div id="noir"></div><div id="cine" hidden><div id="gen" hidden></div><div id="logo"><span class="pk">Pokémon</span><span class="or">L'Éveil <br><span class="nb">des Monarques</span></span></div><p id="cap" role="status"></p><button id="skip">Passer</button></div>
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;z-index:4;transition:opacity .3s}.fight #hud,.cine #hud{opacity:0}
 #goal{position:absolute;left:18px;top:16px;max-width:min(400px,calc(100vw - 190px));background:var(--pan);border-radius:8px;padding:9px 15px;border-left:0;font-weight:700}#goal small{display:block;color:var(--saf);opacity:1;font-weight:700}
@@ -2642,7 +2642,10 @@ function degager(S){for(const d of CI.off||[])d.off=0;CI.off=[];if(!S||!S.a)retu
 function plan(i){const S=CI.L[i];degager(S);if(!S)return CI.res(true);CI.i=i;CI.t=0;CI.sh=S;CI.cp=null;CI.vu={};if(!S.garde)PT.length=0;if(S.mus!==undefined)AU.joue(S.mus);S.in&&S.in()}
 const passer=()=>{if(CI.on){AU.s('ui');CI.res(false)}};
 const une=(k,f)=>{if(!CI.vu[k]){CI.vu[k]=1;f()}};
-function camFilm(dt){const S=CI.sh;if(!S)return;CI.dt=dt;CI.t+=dt;const t=CI.t,u=cl(t/S.d,0,1),e=S.lin?u:mix(u,ez(u),.7),c=R.cam,A=S.a,B=S.b||A,q=A.map((v,i)=>mix(v,B[i],e));if(haut()&&S.pz)q[3]*=S.pz;LIGHTS.length=0;CI.shk=Math.max(0,CI.shk-dt*1.1);
+/* un plan ne se joue jamais depuis l'interieur d'un mur, derriere une maison ou sous le sol : on tourne ou on leve la camera, juste ce qu'il faut */
+const genePlan=(S,A,B)=>{let n=0;const y0=S.y0!==undefined?S.y0:hy(A[0],A[1]);for(let k=0;k<=8;k++){const q=A.map((v,i)=>mix(v,B[i],k/8)),L=q[3]*(haut()&&S.pz?S.pz:1),h=Math.cos(q[4]),P=d=>[q[0]+Math.sin(q[5])*h*d,y0+q[2]+Math.sin(q[4])*d,q[1]+Math.cos(q[5])*h*d],E=P(L);if(dansMur(...E,.2))n+=3;if(E[1]<WORLD.h(E[0],E[2])+.15)n+=3;for(let d=3;d<L;d+=.5)if(dansMur(...P(d),-.1)){n++;break}}return n};
+function cadre(S){const A=S.a,B=S.b||A;let m={a:A,b:B,n:9e9};if(WORLD.int||!A||A.length<6)return m;const E=[];for(const y of[0,.2,.4,.65,.95,1.3])for(const p of[0,.1,.22,.36])for(const s of y?[1,-1]:[1])E.push([y*s,p,y+2*p]);E.sort((a,b)=>a[2]-b[2]);for(const[y,p]of E){const v=q=>q.map((x,i)=>i===5?x+y:i===4?x+p:x),a=v(A),b=v(B),n=genePlan(S,a,b);if(n<m.n)m={a,b,n,dy:y,dp:p};if(!n)break}return m}
+function camFilm(dt){const S=CI.sh;if(!S)return;CI.dt=dt;CI.t+=dt;const V=S.V||(S.V=cadre(S)),t=CI.t,u=cl(t/S.d,0,1),e=S.lin?u:mix(u,ez(u),.7),c=R.cam,A=V.a,B=V.b,q=A.map((v,i)=>mix(v,B[i],e));if(haut()&&S.pz)q[3]*=S.pz;LIGHTS.length=0;CI.shk=Math.max(0,CI.shk-dt*1.1);
  const s2=CI.shk*CI.shk;Object.assign(c,{tx:q[0],tz:q[1],ty:(S.y0!==undefined?S.y0:hy(A[0],A[1]))+q[2],dist:q[3],pitch:q[4]+.004*Math.sin(G.t*.7),yaw:q[5]+.006*Math.sin(G.t*.5),fov:q[6]||.5,sx:rnd(-1,1)*s2*.5,sy:rnd(-1,1)*s2*.5});
  R.tod=mix(S.tod[0],S.tod[1]===undefined?S.tod[0]:S.tod[1],u);FR.fogMul=S.fog||1;FR.foc=S.foc||.5;FR.cutR=0;R.flash=Math.max(0,R.flash-dt*1.5);
  for(let i=CI.fx.length-1;i>=0;i--){const f=CI.fx[i];f.t-=dt;if(f.t<=0)CI.fx.splice(i,1);else LIGHTS.push({x:f.x,y:f.y-3,z:f.z+3,r:16,c:f.c.map(v=>v*f.t*1.6),pr:.05})}
@@ -2708,9 +2711,9 @@ const jouerIntro=()=>film(INTRO(),{pre:preIntro}),jouerFin=s=>film(FINAL(s),{pre
 addEventListener('keydown',e=>{if(!CI.on||e.repeat)return;if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();passer()}else if(e.code==='Space'||e.code==='Enter'){const b=$('#skip');if(document.activeElement!==b){e.preventDefault();b.focus()}}},true);
 $('#skip').onclick=passer;
 /* ---- ecran titre ---- */
-const VT='V00.27',MT=['p452','p130','p467','p473'];let ttM=0,ttI=0;
+const VT='V00.27.01',MT=['p452','p130','p467','p473'];let ttM=0,ttI=0;
 function titreFond(){const T=12,t=G.t,i=Math.floor(t/T)%4,u=t%T,k=MT[i],X=innerWidth<innerHeight?62:76.5,Z=62,r=ez(cl(u/2.6,0,1))*(1-ez(cl((u-T+1.6)/1.6,0,1)));needS(MT[(i+1)%4]);cbPre(MT);const o={s:5.6,up:mix(-13,-.4,r)+.12*Math.sin(t*1.1),tint:[.17,.10,.24],sq:1+.008*Math.sin(t*1.3)};cbEnt(k,X,Z,.1,0,o)||drawEnt0(k,X,Z,.25,0,o);if(ttI!==i){ttI=i;R.flashC=[.75,.55,1];R.flash=.16}}
-const camTitle0=camTitle;camTitle=function(dt){CI.dt=dt;camTitle0(dt);const c_=R.cam;c_.pitch=.03;c_.ty+=.8;if(innerWidth<innerHeight){c_.dist*=1.3;c_.ty-=4.2;c_.pitch=.03+4/c_.dist;c_.tx+=.7}R.tod=.762;FR.foc=1.15;LIGHTS.length=0;const X=innerWidth<innerHeight?67:86,Z=59;faille(X,hy(70,62)+1,Z,14,.5+.12*Math.sin(G.t*.8),dt)};
+const camTitle0=camTitle;camTitle=function(dt){CI.dt=dt;camTitle0(dt);const c_=R.cam;c_.pitch=.03;c_.ty+=.8;const as_=innerWidth/innerHeight;if(as_>=1&&as_<1.8){const k=Math.min(.95,(1.8-as_)*1.9);c_.tx+=.98*k;c_.tz+=.2*k}if(innerWidth<innerHeight){c_.dist*=1.3;c_.ty-=4.2;c_.pitch=.03+4/c_.dist;c_.tx+=.7}R.tod=.762;FR.foc=1.15;LIGHTS.length=0;const X=innerWidth<innerHeight?67:86,Z=59;faille(X,hy(70,62)+1,Z,14,.5+.12*Math.sin(G.t*.8),dt)};
 function carteSv(s){const L=s.L||{},n=Object.keys(s.own||{}).length,m=Math.floor((s.played||0)/60),reg=REG[L.reg||'clairval'].n;let r=0;while(r<10&&(L.rp||0)>=RANG[r+1])r++;return`<div class="tsv"><div><b>${reg}</b><span>Étoile ${r}</span><span>${n} Pokémon sur ${ORDER.length}</span><span>${m>59?Math.floor(m/60)+' h ':''}${m%60} min</span></div><div class="teq">${s.team.map(c=>`<img src="${portrait(spk(c),96)}" alt="${SP[c.sp].n}">`).join('')}</div></div>`}
 function menuTitre(sv){if(sv&&sv.opt)Object.assign(G.opt,sv.opt);AU.on=G.opt.son;const b=$('#tbtn'),fini_=sv&&sv.L&&sv.L.st&&sv.L.st.temple>=STORY.temple.steps.length;b.className='tmenu';
  b.innerHTML=(sv?`<button id="bc">Continuer</button>${sv.team.length?carteSv(sv):''}`:'')+`<button id="bn">Nouvelle partie</button><button id="bo">Options</button><button id="bk">Commandes</button><button id="bci">Cinématiques</button>`;
@@ -3900,7 +3903,7 @@ async function quiEsTu(ret){const d=$('#qui'),q=()=>d.querySelector('p');d.hidde
 /* le monde des Pokemon, en quatre plans */
 const sauti=(t,i,h=.3)=>Math.max(0,Math.sin(t*3.2+i*1.9))*h;
 const MONDE=()=>[
- {d:7.4,net:3,mus:'aube',fi:2,a:[75.6,99,1.5,11.5,.14,.30,.52],b:[75.6,99,1.7,9.2,.10,.08,.52],tod:[.30,.32],foc:.6,txt:[[1.4,6.8,'Bienvenue dans le monde merveilleux des Pokémon !']],draw(u,t){[['p25',75.6,99.6],['p133',73.6,98.6],['p39',77.5,98.4],['p52',71.9,99.9],['p7',79.2,99.8],['p175',74.6,101]].forEach(([k,x,z],i)=>vit(k,x,z,.1,SP[k].s*.92,{up:sauti(t,i)}))}},
+ {d:7.4,net:3,mus:'aube',fi:2,a:[76.8,122.4,1.6,11.5,.15,.26,.52],b:[76.8,122.4,1.7,9.2,.11,.05,.52],tod:[.30,.32],foc:.6,txt:[[1.4,6.8,'Bienvenue dans le monde merveilleux des Pokémon !']],draw(u,t){[['p25',76.5,123],['p133',74.9,122],['p39',78.6,121.8],['p52',73.6,123.1],['p7',79.7,123.1],['p175',77.8,124]].forEach(([k,x,z],i)=>vit(k,x,z,.1,SP[k].s*.92,{up:sauti(t,i)}))}},
  {d:6.8,a:[119,99,2.4,19,.12,.45,.5],b:[119,99,2.8,16,.07,.2,.5],y0:0,tod:[.36,.38],foc:.6,txt:[[.7,6.2,'Ces créatures vivent partout autour de nous : dans l\'eau, dans le ciel, au fond des grottes...']],draw(u,t){vit('p131',mix(123,117,u),95.4,-.6,1.9,{y:0,up:-.1+.06*Math.sin(t*1.5)});[['p54',113.8,100.6],['p60',115.4,101.4],['p258',122.6,101.2]].forEach(([k,x,z],i)=>vit(k,x,z,.1,SP[k].s*.95,{up:sauti(t,i+1,.2)}))}},
  {d:6.8,net:3,a:[35,60,2,13,.10,-.2,.5],b:[33.6,60,2.2,11.5,.06,.05,.5],tod:[.66,.69],foc:.55,txt:[[.7,6.2,'Les humains et les Pokémon s\'entraident, jouent ensemble, et deviennent parfois inséparables.']],draw(u,t){[['p1',32,60.4],['p43',34.2,61],['p163',36.4,59.6],['p216',30.4,59.4]].forEach(([k,x,z],i)=>vit(k,x,z,.1,SP[k].s*.95,{up:sauti(t,i,.18)}));vit('p12',mix(28,40,u),58,1.2,1,{up:2.6+.4*Math.sin(t*2.4)})}},
  {d:6.6,fo:1.6,a:[78,17,3.6,22,.07,.06,.54],b:[78,17,4.2,19,.03,-.04,.54],tod:[.80,.83],fog:.9,foc:.8,txt:[[.8,5.4,'Mais ils gardent encore bien des secrets. Et peut-être que toi, tu sauras les découvrir !']],step(u,t,dt){pousse_(78,13,[2,1.7,.8],20,dt,6,7)},draw(u,t){vit('p251',mix(72,83,u),13.6,1.1,1.5,{up:2.6+.5*Math.sin(t*1.8)})}}];
@@ -5557,10 +5560,10 @@ document.head.insertAdjacentHTML('beforeend','<style>@media(max-height:860px) an
 /* ================= fluidite : la finesse de l'image suit la carte graphique ================= */
 /* fx : 0 rien, 1 occlusion, reflets et rayons, 2 en plus fin avec la penombre douce */
 const NIV=[{px:.42,aa:1,om:1024,gd:.35,fl:9,fx:0},{px:.75,aa:1,om:1024,gd:.5,fl:12,fx:0},{px:1.05,aa:1,om:1024,gd:.7,fl:14,fx:1},{px:1.36,aa:1,om:1536,gd:.85,fl:16,fx:1},{px:2,aa:1,om:1536,gd:1,fl:18,fx:2},{px:2.8,aa:1,om:2048,gd:1,fl:22,fx:2},{px:3.8,aa:2,om:2048,gd:1,fl:26,fx:2},{px:9,aa:4,om:2048,gd:1,fl:26,fx:2}];
-const FLU={n:-1,I:0,N:0,g:0,gn:0,mal:0,bon:0,plaf:[],q:[],k:0,lent:0,ext:null,men:0};
+const FLU={n:-1,I:0,N:0,g:0,gn:0,mal:0,bon:0,plaf:[],q:[],k:0,lent:0,ext:null,men:0,es:null,ver:null,pl:[]};
 function niveau(n){n=cl(n,0,NIV.length-1);const L=NIV[n];FLU.n=n;FLU.mal=FLU.bon=0;R.scale=1;R.px=L.px;R.msaa=L.aa;R.refl=true;R.refl2=n<5;R.gd=L.gd;R.dofN=L.fl;metsFx();if(SH.n!==L.om){R.shadow=L.om;mkShadow()}resize(true)}
 const coutN=L=>Math.min(L.px,innerWidth*innerHeight*Math.min(devicePixelRatio||1,1.5)**2/1e6)*(L.aa>2?1.7:L.aa>1?1.4:1)*(L.om>1500?1.05:1)*(G.opt.fx===false?1:1+.17*L.fx);
-function nivDepart(){try{const v=localStorage.getItem('monarques1_niv');if(v!==null&&v>=0&&v<NIV.length)return+v}catch(e){}const x=gl.getExtension('WEBGL_debug_renderer_info'),c=x?String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)):'';return/RTX|Radeon (RX|Pro)|Apple M|Arc/i.test(c)?5:/Mali|Adreno|PowerVR|SwiftShader|Basic Render/i.test(c)?1:3}
+function nivDepart(){try{const v=localStorage.getItem('monarques1_niv2');if(v!==null&&v>=0&&v<NIV.length)return+v}catch(e){}const x=gl.getExtension('WEBGL_debug_renderer_info'),c=x?String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)):'';return/RTX|Radeon (RX|Pro)|Apple M|Arc/i.test(c)?5:/Mali|Adreno|PowerVR|SwiftShader|Basic Render/i.test(c)?1:3}
 /* 3 : automatique ; 0, 1, 2 : choix du joueur */
 function choixQ(){return G.opt.qm?G.opt.q:3}
 function metsQ(v){G.opt.qm=v<3?1:0;if(v<3)G.opt.q=v;quality()}
@@ -5569,9 +5572,13 @@ G.autoQ=0;
 function mesureFlu(rd){if(rd>.25||document.visibilityState!=='visible'){/* moins de 4 images par seconde, plusieurs fois de suite : la machine est debordee, ou la page est cachee */
   const g=FLU.gn?FLU.g/FLU.gn:0;if(rd>.25&&++FLU.lent>3){if(!G.opt.qm&&FLU.n>0&&document.visibilityState==='visible'&&(g?g>25:document.hasFocus()))niveau(FLU.n-1);FLU.lent=0}FLU.I=FLU.N=0;return}FLU.lent=0;
  FLU.I+=rd;FLU.N++;if(FLU.I<.5)return;const i=FLU.I/FLU.N*1000,g=FLU.gn?FLU.g/FLU.gn:0,n=FLU.n,t=performance.now()/1000;FLU.I=FLU.N=FLU.g=FLU.gn=0;FLU.der=[i,g];
- if(G.opt.qm||n<0)return;
- if(i>(n>3?19.5:27)&&(!g||g>13)){FLU.bon=0;if(++FLU.mal>1){if(n>0){FLU.plaf[n]=t+120;niveau(n-(i>34&&n>3?2:1));try{localStorage.setItem('monarques1_niv',FLU.n)}catch(e){}}FLU.mal=0}}
- else{FLU.mal=0;const h=NIV[n+1];if(h&&i<17.9&&(!g||g*coutN(h)/coutN(NIV[n])<14)&&!(FLU.plaf[n+1]>t)){if(++FLU.bon>9){niveau(n+1);try{localStorage.setItem('monarques1_niv',FLU.n)}catch(e){}}}else FLU.bon=0}}
+ if(G.opt.qm||n<0)return;const V=FLU.ver&&FLU.ver.t>t&&n<=FLU.ver.n&&i<FLU.ver.i*1.3;
+ if(i>(n>3?19.5:27)&&(!g||g>13)&&!V){FLU.bon=0;if(++FLU.mal>1){FLU.mal=0;const E=FLU.es;
+   /* baisser n'a rien change : c'est l'ecran ou la carte graphique au ralenti qui limite, pas la finesse. On rend la belle image. */
+   if(E&&i<45&&i>E.i*.88){if(E.n-n>1||n<2){FLU.es=null;FLU.ver={n:E.n,i:Math.max(i,E.i),t:t+300};niveau(E.n);gardeN();return}}else FLU.es={n,i};
+   if(n>0){FLU.pl[n]=Math.min(3600,(FLU.pl[n]||40)*3);FLU.plaf[n]=t+FLU.pl[n];niveau(n-(i>34&&n>3?2:1));if(!FLU.es||FLU.es.n-FLU.n<2)gardeN()}}}
+ else{FLU.mal=0;if(i<=(n>3?19.5:27))FLU.es=null;const h=NIV[n+1];if(h&&i<17.9&&!(FLU.plaf[n+1]>t)&&(!g||g<16.4)){FLU.bon+=!g||g*coutN(h)/coutN(NIV[n])<14?1:.3;if(FLU.bon>9){niveau(n+1);gardeN()}}else FLU.bon=0}}
+const gardeN=()=>{try{localStorage.setItem('monarques1_niv2',FLU.n)}catch(e){}};
 /* temps reel de la carte graphique, une image sur quatre */
 const renderF=render;render=function(dt){if(FLU.n<0)return renderF(dt);if(G.mode==='menu'&&FLU.men++%4)return;
  const E=FLU.ext===null?FLU.ext=gl.getExtension('EXT_disjoint_timer_query_webgl2')||0:FLU.ext;let q=null;
