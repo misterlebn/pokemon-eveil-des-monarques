@@ -19,11 +19,15 @@ const INS={flute:{h:[[1,1,'triangle'],[2,.18,'sine'],[1.003,.5,'sine']],v:.055,d
 const TRB={marais:0,cote:3,volcan:-2,gel:5,clairval:2};
 /* choix de l'air : film, combat, Monarque, region, jour ou nuit */
 function air(){if(G.mode==='boss')return['monarque',TRB[(G.bo&&G.bo.r)||WORLD.id]||0,0];if(BT.on)return[BT.air||'sauvage',0,0];if(G.lieuZik)return[G.lieuZik,0,0];return[ZIK[WORLD.id]?WORLD.id:'clairval',0,FR.D&&FR.D.night>.5?1:0]}
-const sched1=AU.sched;AU.sched=function(){const VM=g=>{if(this.vm!==g&&this.ctx&&this.mu){this.vm=g;this.mu.gain.setTargetAtTime(g,this.ctx.currentTime,.35)}};if(TH[this.th]){VM(.75);return sched1.call(this)}const c=this.ctx;if(!c||c.state!=='running'||!this.on)return;const[n,tr,nu]=air(),id=n+tr+nu;VM(n==='monarque'?.55:/sauvage|champion|rocket/.test(n)?.8:1.15);if(this.mode!==id){const doux=this.mode===n+tr+(1-nu);this.mode=id;if(!doux)this.step=0;this.next=Math.max(this.next,c.currentTime+(n==='sauvage'||n==='champion'?.05:.4))}if(this.next<c.currentTime-1)this.next=c.currentTime+.05;
- const T=ZIK[n],bt=T.bt*(nu?1.28:1),fast=T.bt<.19;
- while(this.next<c.currentTime+.35){const t=this.next,s=this.step++,k=s%8,b=s>>3,ch=T.ch[b%T.ch.length],m=T.mel[s%T.mel.length],I=INS[nu?'boite':T.ins],tour=(s/T.mel.length|0)%4;
-  if(k===0&&!fast)for(const q of ch.slice(1))this.note(this.hz(q+tr),t,bt*9,{v:.017,a:bt*1.4,h:[[1,1,'triangle'],[1.005,.6,'sine']],lp:1100});
-  if(fast){if(k%2===0||k===3)this.note(this.hz(ch[0]+tr+(k===6?12:0)),t,bt*1.9,{v:.10,h:[[1,1,'sawtooth'],[.5,.7,'sine']],lp:560})}else if(k===0||k===4||k===6&&b%2)this.note(this.hz(ch[0]+tr),t,bt*(k?2:3.6),{v:k?.05:.08,a:.02,h:[[1,1,'triangle'],[2,.2,'sine']]});
+const sched1=AU.sched,REGZ=/^(v_)?(clairval|marais|cote|volcan|gel|temple)$/;AU.pos={};AU.sched=function(){const c=this.ctx,VM=g=>{if(this.vm!==g&&c&&this.mu){this.vm=g;this.mu.gain.setTargetAtTime(g,c.currentTime,.35)}};if(TH[this.th]){VM(.75);return sched1.call(this)}if(!c||c.state!=='running'||!this.on)return;let A_;try{A_=air()}catch(e){A_=this.der||['clairval',0,0];if(!this.err){this.err=1;console.error('musique',e.message)}}this.der=A_;const[n,tr,nu]=A_,T=ZIK[n]||ZIK.clairval,id=n+tr+nu,N=T.n||8,bt=T.bt*(nu?1.28:1),fast=T.bt<.19;this.reg=REGZ.test(n);
+ VM(T.vm||(n==='monarque'?.55:/sauvage|champion|rocket/.test(n)?.8:1.15));
+ if(this.mode!==id){const doux=this.mode===n+tr+(1-nu);if(this.regM)this.pos[this.regM]=this.step;this.mode=id;this.regM=this.reg?n:null;
+  /* l'air d'un lieu reprend ou il s'etait arrete : pas toujours les memes mesures apres un combat */
+  if(!doux){this.step=this.reg&&this.pos[n]?Math.floor(this.pos[n]/(N*4))*N*4:0;if(!fast){const t=c.currentTime,g=this.mu.gain;g.cancelScheduledValues(t);g.setTargetAtTime(this.vm*.12,t,.12);g.setTargetAtTime(this.vm,t+.42,.12)}this.next=Math.max(this.next,c.currentTime+(fast?.05:.45))}}
+ if(this.next<c.currentTime-1)this.next=c.currentTime+.05;
+ while(this.next<c.currentTime+.35){const t=this.next,s=this.step++,k=s%N,b=(s/N)|0,ch=T.ch[b%T.ch.length],m=T.mel[s%T.mel.length],I=INS[nu?'boite':T.ins],tour=(s/T.mel.length|0)%4;
+  if(k===0&&!fast)for(const q of ch.slice(1))this.note(this.hz(q+tr),t,bt*(N+1),{v:.017,a:bt*1.4,h:[[1,1,'triangle'],[1.005,.6,'sine']],lp:1100});
+  if(fast){if(k%2===0||k===3)this.note(this.hz(ch[0]+tr+(k===6?12:0)),t,bt*1.9,{v:.10,h:[[1,1,'sawtooth'],[.5,.7,'sine']],lp:560})}else if(k===0||N===8&&(k===4||k===6&&b%2))this.note(this.hz(ch[0]+tr),t,bt*(k?2:3.6),{v:k?.05:.08,a:.02,h:[[1,1,'triangle'],[2,.2,'sine']]});
   const a=T.arp[k];if(a&&!(nu&&k%2))this.note(this.hz(ch[a]+tr+(fast?12:12)),t,fast?.16:.6,{v:fast?.017:.019,h:[[1,1,'triangle'],[2,.25,'sine']]});
   /* le dernier tour laisse respirer : melodie a moitie, puis reprise */
   if(m&&!(nu&&k%4&&b%2)&&!(tour===3&&!fast&&b%4<2))this.note(this.hz(m+tr),t,bt*I.d,{v:I.v*(nu?.8:1),a:I.a,h:I.h,lp:I.lp});

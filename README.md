@@ -2,7 +2,7 @@
 
 Aventure en 2,5D sur navigateur (WebGL 2) : 6 régions en 3D, personnages en pixels, 493 Pokémon et 72 formes régionales, captures en exploration, cinq Monarques aux combats tous différents, 10 grandes quêtes à étapes, 50 missions, un personnage à ton nom (femme ou homme), un rival, 16 intérieurs à visiter, 12 badges à gagner dans les villages, une Guilde et son Maître, une aventure en 6 chapitres contre la Team Rocket, une maison et un jardin à décorer, un champ, la pêche, des courses et des trésors cachés. Après l'histoire : revanches des Champions, souvenirs des Monarques et Tour de combat.
 
-Version V00.27.01. Jouer : https://misterlebn.github.io/pokemon-eveil-des-monarques/ ou ouvrir `index.html` dans un navigateur récent, en gardant les dossiers `combat/` et `film/` à côté. Aucune installation.
+Version V00.28. Jouer : https://misterlebn.github.io/pokemon-eveil-des-monarques/ ou ouvrir `index.html` dans un navigateur récent, en gardant les dossiers `combat/` et `film/` à côté. Aucune installation.
 
 - **Bouger** : ZQSD ou flèches, Maj (courir), Espace (agir ou sauter), X (rouler), C (s'accroupir), V (monture).
 - **Capturer** : la souris vise, clic ou F lance la Ball. R change de Ball, B lance une baie, T change de baie. Au doigt, toucher le Pokémon.
@@ -20,6 +20,7 @@ Version V00.27.01. Jouer : https://misterlebn.github.io/pokemon-eveil-des-monarq
 - **Parties** : six emplacements, sauvegarde automatique et bouton Sauvegarder dans le menu. Une nouvelle partie peut être aléatoire.
 - **Coincé** : menu, Options, puis début de la zone ou Guilde.
 - **Boutiques** : une maison à bannière bleue par village (point bleu sur la carte), un colporteur sur les chemins (point vert). Une petite étoile au sol signale tout ce qui se ramasse.
+- **Musique** : 47 airs originaux joués par le jeu lui-même, selon la région, le village, la pièce, la grotte, le moyen de transport et l'adversaire.
 - **Image** : la qualité s'adapte à la carte graphique. Options pour couper les beaux effets ou le flou de mouvement.
 - **Difficulté** : Tranquille, Normale ou Corsée, dans les options.
 - `combat/` : sprites de combat animés (Noir 2 et Blanc 2), chargés pendant le jeu. Option pour revenir aux sprites fixes.
