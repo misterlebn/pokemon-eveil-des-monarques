@@ -98,3 +98,10 @@ for a,b in [("AU.s('grelot');const S=pos(A,.7)(),T=pos(E,.8)();","AU.s('grelot')
 open(gb,'w',encoding='utf8').write(q)
 
 q=open(g3,encoding='utf8').read();a="'Nº '+s.slice(1)";assert q.count(a)==1,a;open(g3,'w',encoding='utf8').write(q.replace(a,"noS(s)"))
+
+q=open(g3,encoding='utf8').read()
+for a,b in [("[['p1',79.4,118.4],['p4',80.6,120.4],['p7',79.6,122.4]]","[['p252',79.4,118.4],['p4',80.6,120.4],['p393',79.6,122.4]]"),("['p1',3,1.2,0]","['p252',3,1.2,0]"),("['p25',2,-.3,1]","['p393',2,-.3,1]")]:
+    assert q.count(a)==1,a;q=q.replace(a,b)
+open(g3,'w',encoding='utf8').write(q)
+
+gm=g3.replace('game.js','main.js');q=open(gm,encoding='utf8').read();a="TI[2]=P(2.6,-1.3);TI[3]=P(1.5,2.8)";assert q.count(a)==1,a;open(gm,'w',encoding='utf8').write(q.replace(a,"TI[2]=P(3.12,3.05);TI[3]=P(1.62,2.75)"))

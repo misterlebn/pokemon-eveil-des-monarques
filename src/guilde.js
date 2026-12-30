@@ -62,8 +62,10 @@ const champV=n=>scene(n,async S=>{const r=WORLD.id,V=VC[r],g=GU();if(!G.f.starte
 const palierG=()=>{const q=nBdg();if(q%3===0&&!GU().rw[q])floatTop(`${q} badges ! Goyah a quelque chose pour toi, à Clairval`,1)};
 /* ================= le rival ================= */
 const CTR={p1:['p4','p5','p6'],p4:['p7','p8','p9'],p7:['p1','p2','p3']};
-const ctr=i=>(CTR[G.f.starter]||CTR.p4)[i];
-function eqRival(i){const c=ctr(2),F=c==='p6'?'p130':'p59',P=c==='p3'?'p130':'p103';return i===0?[[ctr(0),Math.max(5,G.team[0]?Math.min(8,G.team[0].lv):5)]]:i===1?[['p16',16],['p19',17],['p58',17],[ctr(1),19]]:i===2?[['p17',30],['p64',30],['p58',31],['p102',31],[ctr(1),33]]:i===3?[['p18',40],['p65',40],[F,41],['p103',41],[c,43]]:i===5?[['p18',60],['p65',60],[F,61],[P,61],[c,63]]:[['p18',70],['p65',71],['p112',71],[F,72],[P==='p130'?'p143':P,72],[c,75]]}
+/* V00.26 : nouveau trio. Les parties commencees avant gardent leur rival (G.f.trio absent) */
+const CTN={p252:['p4','p5','draO'],p4:['p393','p394','pinO'],p393:['p252','p253','junO']};
+const ctr=i=>{const q=((G.f.trio?CTN:CTR)[G.f.starter]||CTR.p4)[i];return q[0]==='p'&&+q[1]>=0?q:fo_(q)};
+function eqRival(i){const c=ctr(2),F=c==='p6'||c===fo_('draO')?'p130':'p59',P=c==='p3'||c===fo_('junO')?'p130':'p103';return i===0?[[ctr(0),Math.max(5,G.team[0]?Math.min(8,G.team[0].lv):5)]]:i===1?[['p16',16],['p19',17],['p58',17],[ctr(1),19]]:i===2?[['p17',30],['p64',30],['p58',31],['p102',31],[ctr(1),33]]:i===3?[['p18',40],['p65',40],[F,41],['p103',41],[c,43]]:i===5?[['p18',60],['p65',60],[F,61],[P,61],[c,63]]:[['p18',70],['p65',71],['p112',71],[F,72],[P==='p130'?'p143':P,72],[c,75]]}
 /* les rencontres : ou, quand, et ce qui s'y passe. Aucune ne bloque l'histoire. */
 const RIV=[
 {r:'clairval',p:[86.6,115.2],auto:14,ok:()=>G.f.o2&&!G.f.foret&&!G.f.lac&&!G.f.ruines,

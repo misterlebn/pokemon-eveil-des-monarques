@@ -1,11 +1,13 @@
 /* ================= V00.24 : formes regionales =================
- Donnees : src/formesdata.js, fabrique par formes/pack_formes.py a partir de formes/liste.py. Numeros 501 a 569, apres les 493. */
+ Donnees : src/formesdata.js, fabrique par formes/pack_formes.py a partir de formes/liste.py. Numeros 501 a 572, apres les 493. */
 Object.assign(AND,ANDF);
 const noS=s=>{const f=FORMO[s.slice(1)];return f?f[0]?`Nº ${f[0]}, ${f[1]}`:`Forme de ${f[1]}`:'Nº '+s.slice(1)},fo_=k=>'p'+FORMI[k];
 for(const n in FORMT)SP['p'+n].tl=FORMT[n];
 /* un Pokemon ordinaire qui peut aussi prendre une forme regionale : le joueur choisit, comme pour Evoli */
 for(const[a,b]of[[104,'ossA'],[109,'smoG'],[156,'typH'],[439,'mimG']]){const S=SP['p'+a];S.evo=[S.evo[0],[...[].concat(S.evo[1]),fo_(b)]];S.br=1}
 SP.p234.evo=[40,fo_('cerH')];
+/* V00.26 : en Orvane, les trois starters finissent toujours dans leur forme de la region */
+SP.p5.evo=[36,fo_('draO')];SP.p253.evo=[36,fo_('junO')];SP.p394.evo=[36,fo_('pinO')];VOLEURS.add(fo_('draO'));
 OBEV.obsi=['Obsidienne',8000,3,'r',30,[]];OBEV.tourbe=['Bloc de Tourbe',8000,3,'r',FILN,[]];NOMI.obsi='Obsidienne';NOMI.tourbe='Bloc de Tourbe';
 for(const[a,o,b,l]of[['p25','foudre','raiA',1],['p102','plante','noaA',1],[fo_('sabA'),'glace','sbrA',1],[fo_('gouA'),'glace','feuA',1],[fo_('graA'),'fil','groA',FILN],[fo_('ramG'),'roche','roiG',FILN],[fo_('calH'),'feu','arcH',1],[fo_('volH'),'plante','ektH',1],[fo_('farH'),'griffe','frxH',1],['p123','obsi','hacH',30],['p217','tourbe','ursH',FILN],[fo_('oniO'),'feu','steO',30]]){const S=SP[a];(S.obe=S.obe||[]).push([o,fo_(b),l]);S.fil=S.obe.map(x=>x[1])}
 /* les trois oiseaux de Galar : apres l'histoire, comme les autres grands legendaires */

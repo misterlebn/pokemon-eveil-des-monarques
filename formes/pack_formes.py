@@ -4,7 +4,7 @@ sys.path[:0]=['/home/claude/bvl/formes','/home/claude/bvl']
 from PIL import Image
 from multiprocessing import Pool
 from liste import *
-import couleurs
+import couleurs,starters3
 import pack6
 R='/home/claude/pokeapi/';AN='sprites/pokemon/versions/generation-v/black-white/animated/';T='/tmp/fr/gif/';OV='/home/claude/everything-is-metamorph/sprites/Gen 1-7 OV SPrites/'
 BY={ID[l[0]]:l for l in L};DS={'':'','back/':'back/','shiny/':'shiny/','back/shiny/':'back/shiny/'}
@@ -20,6 +20,8 @@ def lit(p):
     d,n=re.match(r'(.*?)(\d+)\.gif$',p[len(pack6.A):]).groups();l=BY[int(n)]
     if l[2]!=O:return lit0(gif(d,l[4]))
     ch='shiny/' in d;F,D=lit0(gif(d.replace('shiny/',''),l[4]));o=[]
+    if l[4] in starters3.B:
+        o,ERR[l[1]]=starters3.forme(l[4],F,'back' in d,ch);return o,D
     for f in F:
         q,e=couleurs.peint(f,l[4],0,ch);o.append(q);ERR[l[1]]=max(ERR.get(l[1],0),e)
     return o,D
@@ -70,7 +72,7 @@ if __name__=='__main__':
         o=[]
         for s in('','s'):
             if l[2]==O:
-                a=np.array(Image.open(glob.glob(OV+f'gen */{l[4]:03d}.png')[0]).convert('RGBA'))[::2,::2].copy();a[a[...,3]<128]=0;a[a[...,3]>0,3]=255;a,e=couleurs.peint(a,l[4],1,s=='s')
+                a=np.array(Image.open(glob.glob(OV+f'gen */{l[4]:03d}.png')[0]).convert('RGBA'))[::2,::2].copy();a[a[...,3]<128]=0;a[a[...,3]>0,3]=255;a,e=(starters3.petit(a,l[4],s=='s'),0) if l[4] in starters3.B else couleurs.peint(a,l[4],1,s=='s')
                 if e>24:print('petit',l[1],e)
             else:a=np.array(Image.open(f'/home/claude/bvl/formes/petit/{l[5]}{s}.png').convert('RGBA'))
             Image.fromarray(a).save(f'/tmp/fr/combat/p{n}{s}.png');b=io.BytesIO();Image.fromarray(a).save(b,'WEBP',lossless=True,method=6,exact=False);o.append(base64.b64encode(b.getvalue()).decode())

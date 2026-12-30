@@ -18,7 +18,7 @@ const st=await ev(()=>STARTERS.map(s=>SP[s[0]].n+' '+SP[s[0]].t));await base();a
 ok('trois departs aleatoires de types differents',new Set(st.map(s=>s.split(' ').pop())).size===3&&!st.includes('Salamèche feu'),st);
 ok('la partie 1 est intacte',await ev(()=>JSON.parse(localStorage.monarques1).L.nom==='Un'&&JSON.parse(localStorage.monarques1_p2).L.nom==='Deux'&&JSON.parse(localStorage.monarques1_p2).L.alea>0));
 /* --- le hasard ne bloque rien --- */
-const H=await ev(()=>{const o={},W=new Set();for(const b in HAB)for(const c of['j','u'])for(const q of HAB[b][c])W.add(q[0]);o.sauv=W.size;o.tous=ORDER.filter(s=>!SP[s].leg).every(s=>W.has(s));o.leg=[...W].some(s=>SP[s].leg);
+const H=await ev(()=>{const o={},W=new Set();for(const b in HAB)for(const c of['j','u'])for(const q of HAB[b][c])W.add(q[0]);o.sauv=W.size;o.tous=ORDER.filter(s=>!SP[s].leg&&!TRIN.some(t=>fo_(t[1])===s)).every(s=>W.has(s));o.leg=[...W].some(s=>SP[s].leg);
  const I=Object.values(ALE_);o.bij=new Set(I).size===I.length;o.bouge=Object.entries(ALE_).filter(([a,b])=>a!==b).length;
  o.catch=[];for(const r in STORY)for(const s of STORY[r].steps)if(s.t==='catch')for(const q of s.sp)o.catch.push([q,Object.keys(ZH[q]||{}).some(z=>HAB[z].r===r)]);
  o.mis=MIS.filter(m=>(m.g.c||m.g.b)&&ALE_[m.g.c||m.g.b]).length;o.ecart=Math.max(...Object.entries(ALE_).map(([a,b])=>Math.abs(forceA(a)-forceA(b))));

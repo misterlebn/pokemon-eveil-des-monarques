@@ -1,7 +1,7 @@
 /* ================= regions =================
  chaque region : relief, eau, chemins, zones d'herbes [x,z,r,biome], batiments 3D, arbres, couleurs */
 const REG={
-clairval:{id:'clairval',n:'Vallée de Clairval',old:1,start:[76,121.6],camps:[['Clairval',76,121.6]],pal:{},champ:{x:102.6,z:128.2,w:5.2,d:3.6},jardin:{x:70,z:132.5,w:8.6,d:4.7},enclos:{x:76,z:134.9,w:2.6,d:2.3},
+clairval:{id:'clairval',n:'Vallée de Clairval',old:1,start:[76,121.6],camps:[['Clairval',76,121.6]],pal:{},champ:{x:102.6,z:128.2,w:5.2,d:3.6},jardin:{x:70,z:132.5,w:8.6,d:4.7},enclos:{x:76,z:134.9,w:2.6,d:2.3},pension:{x:87.8,z:132.6,w:4.6,d:3.4,y:1.75,en:{x:90.9,z:132.9,w:2.3,d:2.7}},
  bord:[[58,14],[78,6],[100,11],[116,20],[122,31],[136,33],[150,42],[151,58],[144,70],[149,84],[146,98],[151,112],[147,126],[139,142],[118,147],[100,138],[84,144],[66,138],[50,142],[32,136],[26,122],[33,106],[21,96],[11,82],[10,62],[13,44],[24,35],[34,28],[46,21]]},
 marais:{id:'marais',evite:[[34,128,9]],n:'Marais Pourpre',seed:77,base:1.05,amp:1.9,start:[80,134],camps:[['Mangrave',80,134],['Camp des Souches',46,66]],
  pal:{bio:[0,0,1,0],gt:[.92,.86,1.0],wa:[.030,.045,.050],wb:[.16,.17,.12],fog:[.60,.56,.72],fm:1.25,mist:.75},
