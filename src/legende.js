@@ -2,7 +2,7 @@
 const ORD=['clairval','marais','cote','volcan','gel','temple'];
 const newL=()=>({reg:'clairval',inv:{super:0,hyper:0,master:0,potion:0,rappel:0,noig:0,fer:0,herbe:0,eclat:0,framby:0,nanab:0},money:500,rp:0,res:{},st:{},si:0,base:0,ms:{},cam:{Clairval:1},leg:{},bar:{},nod:{},cnt:{},mounts:{},sel:'poke',ch:0,bsel:'baie',tr:{},pages:0,cr:{},pe:{},av:{c:0,s:0},qu:{},qa:null,obj:{},ten:{k:'',o:{}},mai:{o:0,d:[],e:[],s:{}},to:{r:0,p:0},rv:{},fm:{n:4,p:[],g:{baie:3},h:[],o:[],v:0}});
 G.L=newL();G.balls=[];G.grace=0;
-const cnt=(k,n=1)=>{G.L.cnt[k]=(G.L.cnt[k]||0)+n},skn=c=>c.sp==='p201'?zSk(c):c.sp,spk=c=>skn(c)+(c.sh?'s':''),rnk=()=>{let r=0;while(r<RANG.length-1&&G.L.rp>=RANG[r+1])r++;return r};
+const cnt=(k,n=1)=>{G.L.cnt[k]=(G.L.cnt[k]||0)+n},skn=c=>SP[c.sp].id===201?zSk(c):c.sp,spk=c=>skn(c)+(c.sh?'s':''),rnk=()=>{let r=0;while(r<RANG.length-1&&G.L.rp>=RANG[r+1])r++;return r};
 const hy=(x,z)=>Math.max(WORLD.h(x,z),-.10);
 const bn=k=>k==='poke'?G.grelots:G.L.inv[k]||0,bs=(k,n)=>{if(k==='poke')G.grelots=Math.max(0,G.grelots+n);else if(k==='baie')G.baies=Math.min(60,G.baies+n);else if(k==='a')G.L.money+=n;else G.L.inv[k]=Math.max(0,(G.L.inv[k]||0)+n)};
 const PLU={bonbon:'Super Bonbons',morceau:'Morceaux d\'étoile',maxi:'Maxi Pépites'},nm=(k,n)=>n<2?NOMI[k]:PLU[k]?PLU[k]:/ Ball$/.test(NOMI[k])?NOMI[k]+'s':NOMI[k].replace(/^[^ ]+/,'$&s');
