@@ -113,3 +113,6 @@ open(g3,'w',encoding='utf8').write(q)
 
 # V00.29 : bruits, empreintes et poussiere dans src/pas.js
 q=open(g3,encoding='utf8').read();i=q.index("if(Math.floor(p.an/4)!==Math.floor(pa/4)&&!G.sneak){");e="c:[.42,.34,.25],k:5,a:.32,l:.7})}";j=q.index(e,i)+len(e);open(g3,'w',encoding='utf8').write(q[:i]+'pasHero(m)'+q[j:])
+
+# V00.31 : aptitudes (src/aptitudes.js), vitesse a pied et en selle
+q=open(g3,encoding='utf8').read();a="G.sneak?1.7:G.run?6.4:3.9;p.dir=";assert q.count(a)==1;open(g3,'w',encoding='utf8').write(q.replace(a,"G.sneak?1.7:G.run?6.4:3.9;tgt*=aptV();p.dir="))
