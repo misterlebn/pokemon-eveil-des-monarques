@@ -4,7 +4,7 @@ sys.path[:0]=['/home/claude/bvl/formes','/home/claude/bvl']
 from PIL import Image
 from multiprocessing import Pool
 from liste import *
-import couleurs,starters3
+import couleurs,starters3,orvane14
 import pack6
 R='/home/claude/pokeapi/';AN='sprites/pokemon/versions/generation-v/black-white/animated/';T='/tmp/fr/gif/';OV='/home/claude/everything-is-metamorph/sprites/Gen 1-7 OV SPrites/'
 BY={ID[l[0]]:l for l in L};DS={'':'','back/':'back/','shiny/':'shiny/','back/shiny/':'back/shiny/'}
@@ -24,6 +24,7 @@ def lit(p):
         o,ERR[l[1]]=starters3.forme(l[4],F,'back' in d,ch);return o,D
     for f in F:
         q,e=couleurs.peint(f,l[4],0,ch);o.append(q);ERR[l[1]]=max(ERR.get(l[1],0),e)
+    if l[4] in orvane14.NS:o=orvane14.orne(l[4],int('back' in d),F,o,D,ch)
     return o,D
 ERR={};pack6.lit=lit;pack6.O='/tmp/fr/combat/';os.makedirs(pack6.O,exist_ok=True)
 def fait(n):
